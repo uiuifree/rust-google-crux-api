@@ -21,7 +21,7 @@ async fn query_record_parses_metrics() {
             when.method(POST)
                 .path("/records:queryRecord")
                 .header("x-goog-api-key", "test-key")
-                .matches(|request| request.query_params.as_ref().is_none_or(Vec::is_empty))
+                .is_true(|request| request.query_params().is_empty())
                 .json_body(json!({"origin": "https://example.com", "formFactor": "PHONE"}));
             then.status(200)
                 .header("content-type", "application/json")
