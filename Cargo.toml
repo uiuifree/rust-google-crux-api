@@ -26,4 +26,4 @@ serde_json = "1.0"
 
 [dev-dependencies]
 tokio = { version = "1.48", features = ["full"] }
-httpmock = "0.7"
+httpmock = "0.9"
